@@ -14,6 +14,13 @@ The Android client and API include bearer-token login, editable user profiles, s
 
 The web dashboard, Windows app, Android app, and iPhone app all connect to the same Python backend.
 
+## Install Android without Android Studio
+
+The [USB installer guide](docs/android-usb-install.md) explains how the app owner
+can publish a signed APK and how staff can install it using one PowerShell command.
+The first Android APK release must be published before the installer can download
+the app. This installs only the phone app; the backend must already be running.
+
 ## 1. Requirements
 
 Install the following on Windows:

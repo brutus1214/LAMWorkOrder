@@ -1,0 +1,27 @@
+name: Android USB installer checks
+on:
+  push:
+    paths:
+      - setup.ps1
+      - scripts/prepare-android-download.ps1
+      - tests/android-installer.Tests.ps1
+      - .github/workflows/android-installer.yml
+  pull_request:
+    paths:
+      - setup.ps1
+      - scripts/prepare-android-download.ps1
+      - tests/android-installer.Tests.ps1
+      - .github/workflows/android-installer.yml
+permissions:
+  contents: read
+jobs:
+  powershell:
+    runs-on: windows-latest
+    strategy:
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline installer tests
+        shell: ${{ matrix.shell }}
+        run: ./tests/android-installer.Tests.ps1
