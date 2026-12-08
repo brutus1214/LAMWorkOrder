@@ -17,11 +17,11 @@ permissions:
 jobs:
   powershell:
     runs-on: windows-latest
-    strategy:
-      matrix:
-        shell: [powershell, pwsh]
     steps:
       - uses: actions/checkout@v4
-      - name: Offline installer tests
-        shell: ${{ matrix.shell }}
+      - name: Windows PowerShell 5.1 installer tests
+        shell: powershell
+        run: ./tests/android-installer.Tests.ps1
+      - name: PowerShell 7 installer tests
+        shell: pwsh
         run: ./tests/android-installer.Tests.ps1
